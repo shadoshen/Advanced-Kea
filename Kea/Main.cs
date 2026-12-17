@@ -205,8 +205,8 @@ namespace Kea
             }
 
             EnableControls(HandleBar);
-            EnableControls(ExitBtn);
-            EnableControls(MinimizeBtn);
+            EnableControls(exitBtn);
+            EnableControls(minimizeBtn);
 
             await DownloadQueueAsync();
 
@@ -540,12 +540,12 @@ namespace Kea
 
         #region visuals
         private void ExitBtn_Click(object sender, EventArgs e) { Application.Exit(); }
-        private void ExitBtn_MouseEnter(object sender, EventArgs e) { ExitBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
-        private void ExitBtn_MouseLeave(object sender, EventArgs e) { ExitBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
+        private void ExitBtn_MouseEnter(object sender, EventArgs e) { exitBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
+        private void ExitBtn_MouseLeave(object sender, EventArgs e) { exitBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
 
         private void MinimizeBtn_Click(object sender, EventArgs e) { WindowState = FormWindowState.Minimized; }
-        private void MinimizeBtn_MouseEnter(object sender, EventArgs e) { MinimizeBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
-        private void MinimizeBtn_MouseLeave(object sender, EventArgs e) { MinimizeBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
+        private void MinimizeBtn_MouseEnter(object sender, EventArgs e) { minimizeBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
+        private void MinimizeBtn_MouseLeave(object sender, EventArgs e) { minimizeBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
 
         private void SelectFolderBtn_Click(object sender, EventArgs e)
         {

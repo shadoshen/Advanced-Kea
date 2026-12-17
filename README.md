@@ -2,8 +2,8 @@
 ###### *with GUI and everything!*  
 Kea is an appication for downloading comics from https://www.webtoons.com for personal, offline use.
 ## How To: Download
-Download [Advanced Kea v.1.3.5](https://github.com/Anything144/Advanced-Kea/releases/download/v1.3.5/AdvancedKea.v1.3.5.zip)
-or look at all releases [here](https://github.com/Anything144/Advanced-Kea/releases).  
+Download [Advanced Kea v.1.3.5.3](https://github.com/shadoshen/Advanced-Kea/releases/download/v1.3.5.3/Binaries_Advanced-Kea-v1.3.5.3.zip)
+or look at all releases [here](https://github.com/shadoshen/Advanced-Kea/releases).  
 After the .zip folder downloaded unzip it and run Kea.exe.  
 *(all files in the Kea folder need to stay in the same directory)*
 
@@ -79,6 +79,7 @@ To edit Kea, download everything and open ***Kea.sln*** in Visual Studio.
 * Now you can click the ***start*** button and wait (all controls should be deactivated until the download is done)  
 
 ## used packages
+- **BouncyCastle.Cryptography** - for cryptographic algorithms and protocols
 - **HtmlAgilityPack** - for parsing HTML
-- **ITextSharp** - for converting images to a PDF file
-- **Newtonsoft.JSON** - for parsing JSON
+- **itext** - for converting images to a PDF file
+- **Newtonsoft.Json** - for parsing JSON

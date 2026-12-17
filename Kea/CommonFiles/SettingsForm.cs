@@ -88,5 +88,15 @@ namespace Kea
             btnUpdateGitHub.Enabled = true;
             lblGlobeIcon.Enabled = true;
         }
+
+        private void exitBtn_MouseEnter(object sender, EventArgs e)
+        {
+            exitBtn.BackColor = Color.FromArgb(255, 20, 70, 34);
+        }
+
+        private void exitBtn_MouseLeave(object sender, EventArgs e)
+        {
+            exitBtn.BackColor = Color.FromArgb(255, 0, 30, 14);
+        }
     }
 }

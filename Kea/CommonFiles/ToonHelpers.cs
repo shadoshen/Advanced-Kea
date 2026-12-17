@@ -4,8 +4,12 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
 using System.IO.Compression;
-using iTextSharp.text;
-using iTextSharp.text.pdf;
+using iText.IO.Image;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Canvas;
+using iText.Layout;
+using iText.Layout.Element;
 
 namespace Kea.CommonFiles
 {
@@ -18,27 +22,38 @@ namespace Kea.CommonFiles
 
             if (saveAs == "PDF file")
             {
-                Document doc = new Document();
+                string outputPdfPath = $"{episodeSavePath}{bundleExtension}";
+
                 try
                 {
-                    PdfWriter.GetInstance(doc, new FileStream($"{episodeSavePath}{bundleExtension}", FileMode.Create));
-                    doc.Open();
-                    for (int j = 0; j < files.Length; j++)
+                    using (var writer = new PdfWriter(outputPdfPath))
+                    using (var pdfDoc = new PdfDocument(writer))
                     {
-                        iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(files[j].FilePath);
-                        img.SetAbsolutePosition(0, 0);
-                        doc.SetPageSize(new iTextSharp.text.Rectangle(img.Width, img.Height));
-                        doc.NewPage();
-                        doc.Add(img);
+                        for (int j = 0; j < files.Length; j++)
+                        {
+                            if (!File.Exists(files[j].FilePath))
+                            {
+                                Console.WriteLine($"Image introuvable : {files[j].FilePath}");
+                                continue;
+                            }
+
+                            ImageData imageData = ImageDataFactory.Create(files[j].FilePath);
+                            float width = imageData.GetWidth();
+                            float height = imageData.GetHeight();
+
+                            var pageSize = new PageSize(width, height);
+                            PdfPage page = pdfDoc.AddNewPage(pageSize);
+
+                            var rect = new iText.Kernel.Geom.Rectangle(0, 0, width, height);
+                            var canvas = new PdfCanvas(page);
+                            canvas.AddImageFittedIntoRectangle(imageData, rect, false);
+                            canvas.Release();
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error creating the PDF : {ex.Message}");
-                }
-                finally
-                {
-                    doc.Close();
+                    Console.WriteLine($"Error creating the PDF : {ex}");
                 }
             }
             else if (saveAs == "one image (may be lower in quality)")
@@ -124,7 +139,6 @@ namespace Kea.CommonFiles
                 languageCode = $"[{languageCode}]";
 
             string sanitizedTitleName = Helpers.SanitizeStringForFilePath(toonInfo.ToonTitleName);
-            // Ligne 137 corrigée : Suppression de .ToString("D6") explicite dans l'interpolation
             return $"{languageCode}{sanitizedTitleName}[{toonInfo.TitleNo:D6}]";
         }
 
@@ -153,15 +167,14 @@ namespace Kea.CommonFiles
             gp.AddArc(arc, 90, 90);
             gp.CloseFigure();
 
-            LinearGradientBrush brush = new LinearGradientBrush(new Point(5, 5), new Point(395, 195), Color.OrangeRed, Color.DarkRed);
-            LinearGradientBrush brush2 = new LinearGradientBrush(new Point(0, 0), new Point(400, 200), Color.Black, Color.White);
+            LinearGradientBrush brush = new LinearGradientBrush(new System.Drawing.Point(5, 5), new System.Drawing.Point(395, 195), Color.OrangeRed, Color.DarkRed);
+            LinearGradientBrush brush2 = new LinearGradientBrush(new System.Drawing.Point(0, 0), new System.Drawing.Point(400, 200), Color.Black, Color.White);
 
             using (Graphics g = Graphics.FromImage(bm))
             {
                 g.DrawPath(new Pen(Color.Black, 5), gp);
                 g.FillRectangle(brush2, new System.Drawing.Rectangle(0, 0, 400, 200));
                 g.FillPath(brush, gp);
-                // Ligne 182 corrigée : Suppression de .ToString("D5") explicite dans l'interpolation
                 g.DrawString($"Image {imageNumber:D5} not found!", new System.Drawing.Font(FontFamily.GenericSansSerif, 35, FontStyle.Bold | FontStyle.Strikeout), Brushes.White,
                     new System.Drawing.Rectangle(5, 5, 390, 190),
                     new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center });

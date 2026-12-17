@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -19,8 +18,8 @@ namespace Kea.CommonFiles
         public const string naverWebtoonAPIBaseUrl = "https://global.apis.naver.com/lineWebtoon";
 
         // Customizable Properties
-        public static string ChromeUserAgent { get; set; } = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36";
-        public static string FirefoxUserAgent { get; set; } = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0";
+        public static string ChromeUserAgent { get; set; } = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36";
+        public static string FirefoxUserAgent { get; set; } = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0";
         public static bool UseFirefox { get; set; } = true;
 
         public static string SpoofedUserAgent => UseFirefox ? FirefoxUserAgent : ChromeUserAgent;

@@ -35,7 +35,7 @@
             this.URLTextbox = new System.Windows.Forms.RichTextBox();
             this.ContextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.PasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.ExitBtn = new System.Windows.Forms.PictureBox();
+            this.exitBtn = new System.Windows.Forms.PictureBox();
             this.Label3 = new System.Windows.Forms.Label();
             this.StartBtn = new System.Windows.Forms.Button();
             this.ProgressBar = new System.Windows.Forms.ProgressBar();
@@ -56,7 +56,7 @@
             this.Label2 = new System.Windows.Forms.Label();
             this.CartoonFoldersCB = new System.Windows.Forms.CheckBox();
             this.ChapterFoldersCB = new System.Windows.Forms.CheckBox();
-            this.MinimizeBtn = new System.Windows.Forms.PictureBox();
+            this.minimizeBtn = new System.Windows.Forms.PictureBox();
             this.RemoveAllBtn = new System.Windows.Forms.Button();
             this.RemoveSelectedBtn = new System.Windows.Forms.Button();
             this.Label5 = new System.Windows.Forms.Label();
@@ -71,9 +71,9 @@
             this.SettingsBtn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.HandleBar)).BeginInit();
             this.ContextMenuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ExitBtn)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.exitBtn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.QueueGrid)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MinimizeBtn)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.minimizeBtn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -127,21 +127,21 @@
             this.PasteToolStripMenuItem.Text = "Paste";
             this.PasteToolStripMenuItem.Click += new System.EventHandler(this.CollerToolStripMenuItem_Click);
             // 
-            // ExitBtn
+            // exitBtn
             // 
-            this.ExitBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
-            this.ExitBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ExitBtn.Image = ((System.Drawing.Image)(resources.GetObject("ExitBtn.Image")));
-            this.ExitBtn.Location = new System.Drawing.Point(765, 0);
-            this.ExitBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ExitBtn.Name = "ExitBtn";
-            this.ExitBtn.Size = new System.Drawing.Size(51, 46);
-            this.ExitBtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.ExitBtn.TabIndex = 4;
-            this.ExitBtn.TabStop = false;
-            this.ExitBtn.Click += new System.EventHandler(this.ExitBtn_Click);
-            this.ExitBtn.MouseEnter += new System.EventHandler(this.ExitBtn_MouseEnter);
-            this.ExitBtn.MouseLeave += new System.EventHandler(this.ExitBtn_MouseLeave);
+            this.exitBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
+            this.exitBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.exitBtn.Image = ((System.Drawing.Image)(resources.GetObject("exitBtn.Image")));
+            this.exitBtn.Location = new System.Drawing.Point(765, 0);
+            this.exitBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.exitBtn.Name = "exitBtn";
+            this.exitBtn.Size = new System.Drawing.Size(51, 46);
+            this.exitBtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.exitBtn.TabIndex = 4;
+            this.exitBtn.TabStop = false;
+            this.exitBtn.Click += new System.EventHandler(this.ExitBtn_Click);
+            this.exitBtn.MouseEnter += new System.EventHandler(this.ExitBtn_MouseEnter);
+            this.exitBtn.MouseLeave += new System.EventHandler(this.ExitBtn_MouseLeave);
             // 
             // Label3
             // 
@@ -386,21 +386,21 @@
             this.ChapterFoldersCB.Text = "each chapter";
             this.ChapterFoldersCB.UseVisualStyleBackColor = true;
             // 
-            // MinimizeBtn
+            // minimizeBtn
             // 
-            this.MinimizeBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
-            this.MinimizeBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.MinimizeBtn.Image = ((System.Drawing.Image)(resources.GetObject("MinimizeBtn.Image")));
-            this.MinimizeBtn.Location = new System.Drawing.Point(716, 0);
-            this.MinimizeBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.MinimizeBtn.Name = "MinimizeBtn";
-            this.MinimizeBtn.Size = new System.Drawing.Size(51, 46);
-            this.MinimizeBtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.MinimizeBtn.TabIndex = 20;
-            this.MinimizeBtn.TabStop = false;
-            this.MinimizeBtn.Click += new System.EventHandler(this.MinimizeBtn_Click);
-            this.MinimizeBtn.MouseEnter += new System.EventHandler(this.MinimizeBtn_MouseEnter);
-            this.MinimizeBtn.MouseLeave += new System.EventHandler(this.MinimizeBtn_MouseLeave);
+            this.minimizeBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
+            this.minimizeBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.minimizeBtn.Image = ((System.Drawing.Image)(resources.GetObject("minimizeBtn.Image")));
+            this.minimizeBtn.Location = new System.Drawing.Point(716, 0);
+            this.minimizeBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.minimizeBtn.Name = "minimizeBtn";
+            this.minimizeBtn.Size = new System.Drawing.Size(51, 46);
+            this.minimizeBtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.minimizeBtn.TabIndex = 20;
+            this.minimizeBtn.TabStop = false;
+            this.minimizeBtn.Click += new System.EventHandler(this.MinimizeBtn_Click);
+            this.minimizeBtn.MouseEnter += new System.EventHandler(this.MinimizeBtn_MouseEnter);
+            this.minimizeBtn.MouseLeave += new System.EventHandler(this.MinimizeBtn_MouseLeave);
             // 
             // RemoveAllBtn
             // 
@@ -582,7 +582,7 @@
             this.Controls.Add(this.Label5);
             this.Controls.Add(this.RemoveSelectedBtn);
             this.Controls.Add(this.RemoveAllBtn);
-            this.Controls.Add(this.MinimizeBtn);
+            this.Controls.Add(this.minimizeBtn);
             this.Controls.Add(this.ChapterFoldersCB);
             this.Controls.Add(this.CartoonFoldersCB);
             this.Controls.Add(this.Label2);
@@ -596,7 +596,7 @@
             this.Controls.Add(this.StartBtn);
             this.Controls.Add(this.QueueTextbox);
             this.Controls.Add(this.Label3);
-            this.Controls.Add(this.ExitBtn);
+            this.Controls.Add(this.exitBtn);
             this.Controls.Add(this.URLTextbox);
             this.Controls.Add(this.Label1);
             this.Controls.Add(this.HandleBar);
@@ -607,9 +607,9 @@
             this.Text = "Kea";
             ((System.ComponentModel.ISupportInitialize)(this.HandleBar)).EndInit();
             this.ContextMenuStrip1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.ExitBtn)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.exitBtn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.QueueGrid)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MinimizeBtn)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.minimizeBtn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -621,7 +621,7 @@
         private System.Windows.Forms.PictureBox HandleBar;
         private System.Windows.Forms.Label Label1;
         private System.Windows.Forms.RichTextBox URLTextbox;
-        private System.Windows.Forms.PictureBox ExitBtn;
+        private System.Windows.Forms.PictureBox exitBtn;
         private System.Windows.Forms.Label Label3;
         private System.Windows.Forms.Button StartBtn;
         private System.Windows.Forms.ProgressBar ProgressBar;
@@ -635,7 +635,7 @@
         private System.Windows.Forms.Label Label2;
         private System.Windows.Forms.CheckBox CartoonFoldersCB;
         private System.Windows.Forms.CheckBox ChapterFoldersCB;
-        private System.Windows.Forms.PictureBox MinimizeBtn;
+        private System.Windows.Forms.PictureBox minimizeBtn;
         private System.Windows.Forms.Button RemoveAllBtn;
         private System.Windows.Forms.Button RemoveSelectedBtn;
         private System.Windows.Forms.Label Label5;
