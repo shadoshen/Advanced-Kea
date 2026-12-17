@@ -18,6 +18,9 @@ namespace Kea
         public const int WmNclButtonDown = 0xA1;
         public const int HtCaption = 0x2;
 
+        // Allows the Main form to know if the checkbox is checked.
+        public bool SaveMainSettingsEnabled => chkSaveMainSettings.Checked;
+
         public SettingsForm()
         {
             InitializeComponent();
@@ -30,6 +33,7 @@ namespace Kea
             txtChrome.Text = Globals.ChromeUserAgent;
             rbFirefox.Checked = Globals.UseFirefox;
             rbChrome.Checked = !Globals.UseFirefox;
+            chkSaveMainSettings.Checked = Globals.SaveMainSettings;
         }
 
         private void HandleBar_MouseDown(object sender, MouseEventArgs e)
@@ -43,6 +47,7 @@ namespace Kea
 
         private void ExitBtn_Click(object sender, EventArgs e)
         {
+            this.DialogResult = DialogResult.Cancel;
             Close();
         }
 
@@ -51,6 +56,7 @@ namespace Kea
             Globals.FirefoxUserAgent = txtFirefox.Text.Trim();
             Globals.ChromeUserAgent = txtChrome.Text.Trim();
             Globals.UseFirefox = rbFirefox.Checked;
+            Globals.SaveMainSettings = chkSaveMainSettings.Checked;
 
             Globals.SaveSettings();
 
@@ -58,6 +64,7 @@ namespace Kea
             lblStatus.Text = "Settings saved !";
 
             await Task.Delay(1500);
+            this.DialogResult = DialogResult.OK;
             Close();
         }
 

@@ -34,9 +34,12 @@ namespace Kea
             this.lblStatus = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
+            this.gbGeneralSettings = new System.Windows.Forms.GroupBox();
+            this.chkSaveMainSettings = new System.Windows.Forms.CheckBox();
             this.handleBar.SuspendLayout();
             this.gbUserAgent.SuspendLayout();
             this.btnUpdateGitHub.SuspendLayout();
+            this.gbGeneralSettings.SuspendLayout();
             this.SuspendLayout();
             // 
             // handleBar
@@ -60,9 +63,9 @@ namespace Kea
             this.titleLabel.Location = new System.Drawing.Point(15, 12);
             this.titleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(349, 28);
+            this.titleLabel.Size = new System.Drawing.Size(237, 28);
             this.titleLabel.TabIndex = 0;
-            this.titleLabel.Text = "AdvancedKea - User-Agent Settings";
+            this.titleLabel.Text = "AdvancedKea - Settings";
             this.titleLabel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.HandleBar_MouseDown);
             // 
             // exitBtn
@@ -98,7 +101,7 @@ namespace Kea
             this.gbUserAgent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.gbUserAgent.Name = "gbUserAgent";
             this.gbUserAgent.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.gbUserAgent.Size = new System.Drawing.Size(915, 338);
+            this.gbUserAgent.Size = new System.Drawing.Size(915, 318);
             this.gbUserAgent.TabIndex = 1;
             this.gbUserAgent.TabStop = false;
             this.gbUserAgent.Text = "User-Agent Spoofing Setting";
@@ -187,7 +190,7 @@ namespace Kea
             this.btnUpdateGitHub.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateGitHub.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
             this.btnUpdateGitHub.ForeColor = System.Drawing.Color.White;
-            this.btnUpdateGitHub.Location = new System.Drawing.Point(30, 446);
+            this.btnUpdateGitHub.Location = new System.Drawing.Point(30, 516);
             this.btnUpdateGitHub.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnUpdateGitHub.Name = "btnUpdateGitHub";
             this.btnUpdateGitHub.Padding = new System.Windows.Forms.Padding(0, 0, 35, 0);
@@ -215,7 +218,7 @@ namespace Kea
             // 
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatus.ForeColor = System.Drawing.Color.LightGray;
-            this.lblStatus.Location = new System.Drawing.Point(308, 446);
+            this.lblStatus.Location = new System.Drawing.Point(307, 515);
             this.lblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(300, 62);
@@ -229,7 +232,7 @@ namespace Kea
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(615, 446);
+            this.btnSave.Location = new System.Drawing.Point(615, 516);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(165, 62);
@@ -245,7 +248,7 @@ namespace Kea
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
             this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(795, 446);
+            this.btnCancel.Location = new System.Drawing.Point(795, 516);
             this.btnCancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(150, 62);
@@ -254,12 +257,36 @@ namespace Kea
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.ExitBtn_Click);
             // 
+            // gbGeneralSettings
+            // 
+            this.gbGeneralSettings.Controls.Add(this.chkSaveMainSettings);
+            this.gbGeneralSettings.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
+            this.gbGeneralSettings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.gbGeneralSettings.Location = new System.Drawing.Point(30, 403);
+            this.gbGeneralSettings.Name = "gbGeneralSettings";
+            this.gbGeneralSettings.Size = new System.Drawing.Size(915, 94);
+            this.gbGeneralSettings.TabIndex = 6;
+            this.gbGeneralSettings.TabStop = false;
+            this.gbGeneralSettings.Text = "Save General Settings";
+            // 
+            // chkSaveMainSettings
+            // 
+            this.chkSaveMainSettings.AutoSize = true;
+            this.chkSaveMainSettings.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.chkSaveMainSettings.Location = new System.Drawing.Point(30, 43);
+            this.chkSaveMainSettings.Name = "chkSaveMainSettings";
+            this.chkSaveMainSettings.Size = new System.Drawing.Size(407, 29);
+            this.chkSaveMainSettings.TabIndex = 0;
+            this.chkSaveMainSettings.Text = "Save the main settings (without the queue)";
+            this.chkSaveMainSettings.UseVisualStyleBackColor = true;
+            // 
             // SettingsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(193)))), ((int)(((byte)(185)))));
-            this.ClientSize = new System.Drawing.Size(975, 554);
+            this.ClientSize = new System.Drawing.Size(975, 604);
+            this.Controls.Add(this.gbGeneralSettings);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
@@ -277,6 +304,8 @@ namespace Kea
             this.gbUserAgent.ResumeLayout(false);
             this.gbUserAgent.PerformLayout();
             this.btnUpdateGitHub.ResumeLayout(false);
+            this.gbGeneralSettings.ResumeLayout(false);
+            this.gbGeneralSettings.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -298,5 +327,7 @@ namespace Kea
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.GroupBox gbGeneralSettings;
+        private System.Windows.Forms.CheckBox chkSaveMainSettings;
     }
 }

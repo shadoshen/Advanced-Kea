@@ -1,15 +1,15 @@
-# Kea - a webtoons downloader<img align="right" src="https://user-images.githubusercontent.com/50629201/89736764-12812c80-da6c-11ea-881f-4027922270e6.png" alt="drawing" width="200"/>  
+# Kea - a webtoons downloader<img align="right" src="https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/logo-kea.png" alt="drawing" width="200"/>  
 ###### *with GUI and everything!*  
 Kea is an appication for downloading comics from https://www.webtoons.com for personal, offline use.
 ## How To: Download
-Download [Advanced Kea v.1.3.5.3](https://github.com/shadoshen/Advanced-Kea/releases/download/v1.3.5.3/Binaries_Advanced-Kea-v1.3.5.3.zip)
+Download [Advanced Kea v.1.3.5.4](https://github.com/shadoshen/Advanced-Kea/releases/download/v1.3.5.4/Binaries_Advanced-Kea-v1.3.5.4.zip)
 or look at all releases [here](https://github.com/shadoshen/Advanced-Kea/releases).  
 After the .zip folder downloaded unzip it and run Kea.exe.  
 *(all files in the Kea folder need to stay in the same directory)*
 
 To edit Kea, download everything and open ***Kea.sln*** in Visual Studio.
 ## How To: Use
-![enterIntoQueue](https://user-images.githubusercontent.com/50629201/89735665-87506880-da64-11ea-8b7d-213c9d179870.gif)
+![enterIntoQueue](https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/exemple-1.gif)
 * enter all links of the comics you want to download into the uppermost text field  
 	(Links must be seperated by a line break)
 >***Note:*** please don't use links of specific chapters  
@@ -62,12 +62,12 @@ To edit Kea, download everything and open ***Kea.sln*** in Visual Studio.
 	(If a comic does not get added, the link was invalid)
 * Use ***remove selected*** and ***remove all*** to delete comics you dont want to download
 <!-- end of the list -->
-![startEndChapter](https://user-images.githubusercontent.com/50629201/106370729-322f4880-635d-11eb-8dc9-d3e4b274e083.gif)
+![startEndChapter](https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/exemple-2.gif)
 * The default start chapter will always be 1 and the default end chapter 'end'
 * These can be changed to any number greater than zero  
 	(the start chapter needs to be smaller than the end chapter)
 <!-- end of the list -->
-![Annotation 2020-08-09 171732](https://user-images.githubusercontent.com/50629201/122651413-f1cc3d80-d138-11eb-8ba6-5a254ee9b364.png)  
+![Annotation 2020-08-09 171732](https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/exemple-3.png)  
 * Select a save folder by pressing the ***folder*** button  
 * Check ***each catoon*** for the application to save all chapters of a cartoon under a common folder (***each chapter*** works likewise)  
 ###### There are multible ways chapters can be saved:  

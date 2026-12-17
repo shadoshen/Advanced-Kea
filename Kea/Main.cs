@@ -27,6 +27,8 @@ namespace Kea
 
         static Main()
         {
+            //Globals.LoadSettings();
+
             var handler = new HttpClientHandler
             {
                 UseCookies = true,
@@ -62,6 +64,11 @@ namespace Kea
             InitializeComponent();
             QueueGrid.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             SaveAsOption.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            if (Globals.SaveMainSettings)
+            {
+                ApplyMainSettings();
+            }
         }
 
         private void Main_Load(object sender, EventArgs e)
@@ -73,8 +80,39 @@ namespace Kea
         {
             using (var settings = new SettingsForm())
             {
-                settings.ShowDialog(this);
+                if (settings.ShowDialog(this) == DialogResult.OK && settings.SaveMainSettingsEnabled)
+                {
+                    SaveCurrentMainSettings();
+                }
             }
+        }
+
+        private void ApplyMainSettings()
+        {
+            if (!string.IsNullOrEmpty(Globals.SavePath))
+                SavepathTB.Text = Globals.SavePath;
+
+            // Define the ComboBox FIRST, because it triggers the SaveAsOption_SelectedIndexChanged event.
+            if (!string.IsNullOrEmpty(Globals.SaveAsOption) && SaveAsOption.Items.Contains(Globals.SaveAsOption))
+                SaveAsOption.SelectedItem = Globals.SaveAsOption;
+
+            // The CheckBoxes are applied AFTERWARDS, so that ChapterFoldersCB correctly retains its saved state.
+            CartoonFoldersCB.Checked = Globals.CartoonFolders;
+            ChapterFoldersCB.Checked = Globals.ChapterFolders;
+            HighestQualityCB.Checked = Globals.HighestQuality;
+            SkipDownloadedChaptersCB.Checked = Globals.SkipDownloadedChapters;
+        }
+
+        private void SaveCurrentMainSettings()
+        {
+            Globals.SavePath = SavepathTB.Text;
+            Globals.SaveAsOption = SaveAsOption.SelectedItem?.ToString() ?? SaveAsOption.Text;
+            Globals.CartoonFolders = CartoonFoldersCB.Checked;
+            Globals.ChapterFolders = ChapterFoldersCB.Checked;
+            Globals.HighestQuality = HighestQualityCB.Checked;
+            Globals.SkipDownloadedChapters = SkipDownloadedChaptersCB.Checked;
+
+            Globals.SaveSettings();
         }
 
         private void HandleBar_MouseDown(object sender, MouseEventArgs e)

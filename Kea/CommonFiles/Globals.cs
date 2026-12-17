@@ -17,10 +17,21 @@ namespace Kea.CommonFiles
         public const string episodeImageHtmlXPath = "//body/div[@id='wrap']/div[@id='container']/div[@id='content']/div[@class='cont_box']/div[@class='viewer_lst']/div[@id='_imageList']/img";
         public const string naverWebtoonAPIBaseUrl = "https://global.apis.naver.com/lineWebtoon";
 
-        // Customizable Properties
+        // Customizable Properties (User-Agent)
         public static string ChromeUserAgent { get; set; } = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36";
         public static string FirefoxUserAgent { get; set; } = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0";
         public static bool UseFirefox { get; set; } = true;
+
+        // Option to enable/disable saving of Main settings
+        public static bool SaveMainSettings { get; set; } = false;
+
+        // Main Form Settings
+        public static string SavePath { get; set; } = string.Empty;
+        public static string SaveAsOption { get; set; } = "PDF file";
+        public static bool CartoonFolders { get; set; } = true;
+        public static bool ChapterFolders { get; set; } = false;
+        public static bool HighestQuality { get; set; } = true;
+        public static bool SkipDownloadedChapters { get; set; } = true;
 
         public static string SpoofedUserAgent => UseFirefox ? FirefoxUserAgent : ChromeUserAgent;
 
@@ -43,6 +54,13 @@ namespace Kea.CommonFiles
                 if (key == "ChromeUA") ChromeUserAgent = value;
                 else if (key == "FirefoxUA") FirefoxUserAgent = value;
                 else if (key == "UseFirefox") UseFirefox = bool.TryParse(value, out bool b) && b;
+                else if (key == "SaveMainSettings") SaveMainSettings = bool.TryParse(value, out bool sm) && sm;
+                else if (key == "SavePath") SavePath = value;
+                else if (key == "SaveAsOption") SaveAsOption = value;
+                else if (key == "CartoonFolders") CartoonFolders = bool.TryParse(value, out bool cf) && cf;
+                else if (key == "ChapterFolders") ChapterFolders = bool.TryParse(value, out bool chf) && chf;
+                else if (key == "HighestQuality") HighestQuality = bool.TryParse(value, out bool hq) && hq;
+                else if (key == "SkipDownloadedChapters") SkipDownloadedChapters = bool.TryParse(value, out bool sdc) && sdc;
             }
         }
 
@@ -52,11 +70,17 @@ namespace Kea.CommonFiles
             {
                 $"ChromeUA={ChromeUserAgent}",
                 $"FirefoxUA={FirefoxUserAgent}",
-                $"UseFirefox={UseFirefox}"
+                $"UseFirefox={UseFirefox}",
+                $"SaveMainSettings={SaveMainSettings}",
+                $"SavePath={SavePath}",
+                $"SaveAsOption={SaveAsOption}",
+                $"CartoonFolders={CartoonFolders}",
+                $"ChapterFolders={ChapterFolders}",
+                $"HighestQuality={HighestQuality}",
+                $"SkipDownloadedChapters={SkipDownloadedChapters}"
             };
             File.WriteAllLines(ConfigPath, lines);
         }
-
         public static async Task<bool> UpdateFromGitHubAsync()
         {
             try
