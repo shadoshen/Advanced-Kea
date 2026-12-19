@@ -329,7 +329,7 @@ namespace Kea
             }
 
             ProcessInfo.Text = "done!";
-            ProgressBar.Value = ProgressBar.Minimum;
+            ProgressBar.Value = ProgressBar.Maximum;
         }
 
         private async Task GetChapterAsync(DataGridViewRow r, CancellationToken token)
@@ -582,7 +582,7 @@ namespace Kea
                         fileInfo.FilePathInArchive = imgSaveName;
                         downloadedImages.Add(fileInfo);
 
-                        try { ProgressBar.Value = i * 100 + (int)(imageNo / (float)totalImgCount * 100); } catch { }
+                        try { ProgressBar.Value = i * 100 + (int)((imageNo + 1) / (float)totalImgCount * 100); } catch { }
                         imageNo++;
                     }
 
