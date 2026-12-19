@@ -329,7 +329,14 @@ namespace Kea
             }
 
             ProcessInfo.Text = "done!";
-            ProgressBar.Value = ProgressBar.Maximum;
+
+            // WinForms tip: force the bar to jump instantly to 100% without a slow animation
+            if (ProgressBar.Maximum > ProgressBar.Minimum)
+            {
+                ProgressBar.Value = ProgressBar.Maximum;
+                ProgressBar.Value = ProgressBar.Maximum - 1;
+                ProgressBar.Value = ProgressBar.Maximum;
+            }
         }
 
         private async Task GetChapterAsync(DataGridViewRow r, CancellationToken token)
@@ -582,7 +589,20 @@ namespace Kea
                         fileInfo.FilePathInArchive = imgSaveName;
                         downloadedImages.Add(fileInfo);
 
-                        try { ProgressBar.Value = i * 100 + (int)((imageNo + 1) / (float)totalImgCount * 100); } catch { }
+                        try
+                        {
+                            int value = i * 100 + (int)((imageNo + 1) / (float)totalImgCount * 100);
+                            if (value > ProgressBar.Maximum) value = ProgressBar.Maximum;
+
+                            if (value > ProgressBar.Minimum)
+                            {
+                                ProgressBar.Value = value;
+                                ProgressBar.Value = value - 1;
+                            }
+                            ProgressBar.Value = value;
+                            ProgressBar.Refresh(); // Forces an immediate drawing
+                        }
+                        catch { }
                         imageNo++;
                     }
 
