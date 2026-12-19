@@ -19,266 +19,267 @@ namespace Kea
 
         private void InitializeComponent()
         {
-            this.handleBar = new System.Windows.Forms.Panel();
-            this.titleLabel = new System.Windows.Forms.Label();
-            this.exitBtn = new System.Windows.Forms.Button();
-            this.gbUserAgent = new System.Windows.Forms.GroupBox();
-            this.rbFirefox = new System.Windows.Forms.RadioButton();
-            this.lblFirefox = new System.Windows.Forms.Label();
-            this.txtFirefox = new System.Windows.Forms.TextBox();
-            this.rbChrome = new System.Windows.Forms.RadioButton();
-            this.lblChrome = new System.Windows.Forms.Label();
-            this.txtChrome = new System.Windows.Forms.TextBox();
-            this.btnUpdateGitHub = new System.Windows.Forms.Button();
-            this.lblGlobeIcon = new System.Windows.Forms.Label();
-            this.lblStatus = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.gbGeneralSettings = new System.Windows.Forms.GroupBox();
-            this.chkSaveMainSettings = new System.Windows.Forms.CheckBox();
-            this.handleBar.SuspendLayout();
-            this.gbUserAgent.SuspendLayout();
-            this.btnUpdateGitHub.SuspendLayout();
-            this.gbGeneralSettings.SuspendLayout();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingsForm));
+            this.HandleBar = new System.Windows.Forms.Panel();
+            this.TitleLabel = new System.Windows.Forms.Label();
+            this.ExitBtn = new System.Windows.Forms.PictureBox();
+            this.GbUserAgent = new System.Windows.Forms.GroupBox();
+            this.RbFirefox = new System.Windows.Forms.RadioButton();
+            this.LblFirefox = new System.Windows.Forms.Label();
+            this.TxtFirefox = new System.Windows.Forms.TextBox();
+            this.RbChrome = new System.Windows.Forms.RadioButton();
+            this.LblChrome = new System.Windows.Forms.Label();
+            this.TxtChrome = new System.Windows.Forms.TextBox();
+            this.BtnUpdateGitHub = new System.Windows.Forms.Button();
+            this.LblGlobeIcon = new System.Windows.Forms.Label();
+            this.LblStatus = new System.Windows.Forms.Label();
+            this.BtnSave = new System.Windows.Forms.Button();
+            this.BtnCancel = new System.Windows.Forms.Button();
+            this.GbGeneralSettings = new System.Windows.Forms.GroupBox();
+            this.ChkSaveMainSettings = new System.Windows.Forms.CheckBox();
+            this.HandleBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ExitBtn)).BeginInit();
+            this.GbUserAgent.SuspendLayout();
+            this.BtnUpdateGitHub.SuspendLayout();
+            this.GbGeneralSettings.SuspendLayout();
             this.SuspendLayout();
             // 
-            // handleBar
+            // HandleBar
             // 
-            this.handleBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
-            this.handleBar.Controls.Add(this.titleLabel);
-            this.handleBar.Controls.Add(this.exitBtn);
-            this.handleBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.handleBar.Location = new System.Drawing.Point(0, 0);
-            this.handleBar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.handleBar.Name = "handleBar";
-            this.handleBar.Size = new System.Drawing.Size(975, 54);
-            this.handleBar.TabIndex = 0;
-            this.handleBar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.HandleBar_MouseDown);
+            this.HandleBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
+            this.HandleBar.Controls.Add(this.TitleLabel);
+            this.HandleBar.Controls.Add(this.ExitBtn);
+            this.HandleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.HandleBar.Location = new System.Drawing.Point(0, 0);
+            this.HandleBar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.HandleBar.Name = "HandleBar";
+            this.HandleBar.Size = new System.Drawing.Size(975, 54);
+            this.HandleBar.TabIndex = 0;
+            this.HandleBar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.HandleBar_MouseDown);
             // 
-            // titleLabel
+            // TitleLabel
             // 
-            this.titleLabel.AutoSize = true;
-            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.titleLabel.ForeColor = System.Drawing.Color.White;
-            this.titleLabel.Location = new System.Drawing.Point(15, 12);
-            this.titleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(237, 28);
-            this.titleLabel.TabIndex = 0;
-            this.titleLabel.Text = "AdvancedKea - Settings";
-            this.titleLabel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.HandleBar_MouseDown);
+            this.TitleLabel.AutoSize = true;
+            this.TitleLabel.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TitleLabel.ForeColor = System.Drawing.Color.White;
+            this.TitleLabel.Location = new System.Drawing.Point(15, 12);
+            this.TitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.TitleLabel.Name = "TitleLabel";
+            this.TitleLabel.Size = new System.Drawing.Size(245, 28);
+            this.TitleLabel.TabIndex = 0;
+            this.TitleLabel.Text = "Advanced-Kea - Settings";
+            this.TitleLabel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.HandleBar_MouseDown);
             // 
-            // exitBtn
+            // ExitBtn
             // 
-            this.exitBtn.Dock = System.Windows.Forms.DockStyle.Right;
-            this.exitBtn.FlatAppearance.BorderSize = 0;
-            this.exitBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.exitBtn.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.exitBtn.ForeColor = System.Drawing.Color.White;
-            this.exitBtn.Location = new System.Drawing.Point(923, 0);
-            this.exitBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.exitBtn.Name = "exitBtn";
-            this.exitBtn.Size = new System.Drawing.Size(52, 54);
-            this.exitBtn.TabIndex = 1;
-            this.exitBtn.Text = "✕";
-            this.exitBtn.UseVisualStyleBackColor = true;
-            this.exitBtn.Click += new System.EventHandler(this.ExitBtn_Click);
-            this.exitBtn.MouseEnter += new System.EventHandler(this.exitBtn_MouseEnter);
-            this.exitBtn.MouseLeave += new System.EventHandler(this.exitBtn_MouseLeave);
+            this.ExitBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(14)))));
+            this.ExitBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ExitBtn.Dock = System.Windows.Forms.DockStyle.Right;
+            this.ExitBtn.Image = ((System.Drawing.Image)(resources.GetObject("ExitBtn.Image")));
+            this.ExitBtn.Location = new System.Drawing.Point(923, 0);
+            this.ExitBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ExitBtn.Name = "ExitBtn";
+            this.ExitBtn.Size = new System.Drawing.Size(52, 54);
+            this.ExitBtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ExitBtn.TabIndex = 1;
+            this.ExitBtn.TabStop = false;
+            this.ExitBtn.Click += new System.EventHandler(this.ExitBtn_Click);
+            this.ExitBtn.MouseEnter += new System.EventHandler(this.ExitBtn_MouseEnter);
+            this.ExitBtn.MouseLeave += new System.EventHandler(this.ExitBtn_MouseLeave);
             // 
-            // gbUserAgent
+            // GbUserAgent
             // 
-            this.gbUserAgent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(193)))), ((int)(((byte)(185)))));
-            this.gbUserAgent.Controls.Add(this.rbFirefox);
-            this.gbUserAgent.Controls.Add(this.lblFirefox);
-            this.gbUserAgent.Controls.Add(this.txtFirefox);
-            this.gbUserAgent.Controls.Add(this.rbChrome);
-            this.gbUserAgent.Controls.Add(this.lblChrome);
-            this.gbUserAgent.Controls.Add(this.txtChrome);
-            this.gbUserAgent.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.gbUserAgent.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
-            this.gbUserAgent.Location = new System.Drawing.Point(30, 77);
-            this.gbUserAgent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.gbUserAgent.Name = "gbUserAgent";
-            this.gbUserAgent.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.gbUserAgent.Size = new System.Drawing.Size(915, 318);
-            this.gbUserAgent.TabIndex = 1;
-            this.gbUserAgent.TabStop = false;
-            this.gbUserAgent.Text = "User-Agent Spoofing Setting";
+            this.GbUserAgent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(193)))), ((int)(((byte)(185)))));
+            this.GbUserAgent.Controls.Add(this.RbFirefox);
+            this.GbUserAgent.Controls.Add(this.LblFirefox);
+            this.GbUserAgent.Controls.Add(this.TxtFirefox);
+            this.GbUserAgent.Controls.Add(this.RbChrome);
+            this.GbUserAgent.Controls.Add(this.LblChrome);
+            this.GbUserAgent.Controls.Add(this.TxtChrome);
+            this.GbUserAgent.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
+            this.GbUserAgent.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.GbUserAgent.Location = new System.Drawing.Point(30, 77);
+            this.GbUserAgent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.GbUserAgent.Name = "GbUserAgent";
+            this.GbUserAgent.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.GbUserAgent.Size = new System.Drawing.Size(915, 318);
+            this.GbUserAgent.TabIndex = 1;
+            this.GbUserAgent.TabStop = false;
+            this.GbUserAgent.Text = "User-Agent Spoofing Setting";
             // 
-            // rbFirefox
+            // RbFirefox
             // 
-            this.rbFirefox.AutoSize = true;
-            this.rbFirefox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.rbFirefox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
-            this.rbFirefox.Location = new System.Drawing.Point(30, 46);
-            this.rbFirefox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.rbFirefox.Name = "rbFirefox";
-            this.rbFirefox.Size = new System.Drawing.Size(273, 29);
-            this.rbFirefox.TabIndex = 0;
-            this.rbFirefox.TabStop = true;
-            this.rbFirefox.Text = "Use the Firefox User-Agent";
-            this.rbFirefox.UseVisualStyleBackColor = true;
+            this.RbFirefox.AutoSize = true;
+            this.RbFirefox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.RbFirefox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.RbFirefox.Location = new System.Drawing.Point(30, 46);
+            this.RbFirefox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.RbFirefox.Name = "RbFirefox";
+            this.RbFirefox.Size = new System.Drawing.Size(273, 29);
+            this.RbFirefox.TabIndex = 0;
+            this.RbFirefox.TabStop = true;
+            this.RbFirefox.Text = "Use the Firefox User-Agent";
+            this.RbFirefox.UseVisualStyleBackColor = true;
             // 
-            // lblFirefox
+            // LblFirefox
             // 
-            this.lblFirefox.AutoSize = true;
-            this.lblFirefox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.lblFirefox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
-            this.lblFirefox.Location = new System.Drawing.Point(30, 85);
-            this.lblFirefox.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblFirefox.Name = "lblFirefox";
-            this.lblFirefox.Size = new System.Drawing.Size(129, 25);
-            this.lblFirefox.TabIndex = 1;
-            this.lblFirefox.Text = "Firefox string:";
+            this.LblFirefox.AutoSize = true;
+            this.LblFirefox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.LblFirefox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.LblFirefox.Location = new System.Drawing.Point(30, 85);
+            this.LblFirefox.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblFirefox.Name = "LblFirefox";
+            this.LblFirefox.Size = new System.Drawing.Size(129, 25);
+            this.LblFirefox.TabIndex = 1;
+            this.LblFirefox.Text = "Firefox string:";
             // 
-            // txtFirefox
+            // TxtFirefox
             // 
-            this.txtFirefox.BackColor = System.Drawing.SystemColors.Control;
-            this.txtFirefox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtFirefox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.txtFirefox.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtFirefox.Location = new System.Drawing.Point(30, 115);
-            this.txtFirefox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.txtFirefox.Name = "txtFirefox";
-            this.txtFirefox.Size = new System.Drawing.Size(854, 30);
-            this.txtFirefox.TabIndex = 2;
+            this.TxtFirefox.BackColor = System.Drawing.SystemColors.Control;
+            this.TxtFirefox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.TxtFirefox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.TxtFirefox.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.TxtFirefox.Location = new System.Drawing.Point(30, 115);
+            this.TxtFirefox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TxtFirefox.Name = "TxtFirefox";
+            this.TxtFirefox.Size = new System.Drawing.Size(854, 30);
+            this.TxtFirefox.TabIndex = 2;
             // 
-            // rbChrome
+            // RbChrome
             // 
-            this.rbChrome.AutoSize = true;
-            this.rbChrome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.rbChrome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
-            this.rbChrome.Location = new System.Drawing.Point(30, 177);
-            this.rbChrome.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.rbChrome.Name = "rbChrome";
-            this.rbChrome.Size = new System.Drawing.Size(284, 29);
-            this.rbChrome.TabIndex = 3;
-            this.rbChrome.TabStop = true;
-            this.rbChrome.Text = "Use the Chrome User-Agent";
-            this.rbChrome.UseVisualStyleBackColor = true;
+            this.RbChrome.AutoSize = true;
+            this.RbChrome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.RbChrome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.RbChrome.Location = new System.Drawing.Point(30, 177);
+            this.RbChrome.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.RbChrome.Name = "RbChrome";
+            this.RbChrome.Size = new System.Drawing.Size(284, 29);
+            this.RbChrome.TabIndex = 3;
+            this.RbChrome.TabStop = true;
+            this.RbChrome.Text = "Use the Chrome User-Agent";
+            this.RbChrome.UseVisualStyleBackColor = true;
             // 
-            // lblChrome
+            // LblChrome
             // 
-            this.lblChrome.AutoSize = true;
-            this.lblChrome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.lblChrome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
-            this.lblChrome.Location = new System.Drawing.Point(30, 215);
-            this.lblChrome.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblChrome.Name = "lblChrome";
-            this.lblChrome.Size = new System.Drawing.Size(140, 25);
-            this.lblChrome.TabIndex = 4;
-            this.lblChrome.Text = "Chrome string:";
+            this.LblChrome.AutoSize = true;
+            this.LblChrome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.LblChrome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.LblChrome.Location = new System.Drawing.Point(30, 215);
+            this.LblChrome.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblChrome.Name = "LblChrome";
+            this.LblChrome.Size = new System.Drawing.Size(140, 25);
+            this.LblChrome.TabIndex = 4;
+            this.LblChrome.Text = "Chrome string:";
             // 
-            // txtChrome
+            // TxtChrome
             // 
-            this.txtChrome.BackColor = System.Drawing.SystemColors.Control;
-            this.txtChrome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtChrome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.txtChrome.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtChrome.Location = new System.Drawing.Point(30, 246);
-            this.txtChrome.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.txtChrome.Name = "txtChrome";
-            this.txtChrome.Size = new System.Drawing.Size(854, 30);
-            this.txtChrome.TabIndex = 5;
+            this.TxtChrome.BackColor = System.Drawing.SystemColors.Control;
+            this.TxtChrome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.TxtChrome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.TxtChrome.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.TxtChrome.Location = new System.Drawing.Point(30, 246);
+            this.TxtChrome.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TxtChrome.Name = "TxtChrome";
+            this.TxtChrome.Size = new System.Drawing.Size(854, 30);
+            this.TxtChrome.TabIndex = 5;
             // 
-            // btnUpdateGitHub
+            // BtnUpdateGitHub
             // 
-            this.btnUpdateGitHub.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(165)))), ((int)(((byte)(157)))));
-            this.btnUpdateGitHub.Controls.Add(this.lblGlobeIcon);
-            this.btnUpdateGitHub.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(100)))), ((int)(((byte)(50)))));
-            this.btnUpdateGitHub.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUpdateGitHub.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.btnUpdateGitHub.ForeColor = System.Drawing.Color.White;
-            this.btnUpdateGitHub.Location = new System.Drawing.Point(30, 516);
-            this.btnUpdateGitHub.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.btnUpdateGitHub.Name = "btnUpdateGitHub";
-            this.btnUpdateGitHub.Padding = new System.Windows.Forms.Padding(0, 0, 35, 0);
-            this.btnUpdateGitHub.Size = new System.Drawing.Size(270, 62);
-            this.btnUpdateGitHub.TabIndex = 2;
-            this.btnUpdateGitHub.Text = "GitHub Update!";
-            this.btnUpdateGitHub.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnUpdateGitHub.UseVisualStyleBackColor = false;
-            this.btnUpdateGitHub.Click += new System.EventHandler(this.BtnUpdateGitHub_Click);
+            this.BtnUpdateGitHub.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(165)))), ((int)(((byte)(157)))));
+            this.BtnUpdateGitHub.Controls.Add(this.LblGlobeIcon);
+            this.BtnUpdateGitHub.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(100)))), ((int)(((byte)(50)))));
+            this.BtnUpdateGitHub.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnUpdateGitHub.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
+            this.BtnUpdateGitHub.ForeColor = System.Drawing.Color.White;
+            this.BtnUpdateGitHub.Location = new System.Drawing.Point(30, 516);
+            this.BtnUpdateGitHub.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BtnUpdateGitHub.Name = "BtnUpdateGitHub";
+            this.BtnUpdateGitHub.Padding = new System.Windows.Forms.Padding(0, 0, 35, 0);
+            this.BtnUpdateGitHub.Size = new System.Drawing.Size(270, 62);
+            this.BtnUpdateGitHub.TabIndex = 2;
+            this.BtnUpdateGitHub.Text = "GitHub Update!";
+            this.BtnUpdateGitHub.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.BtnUpdateGitHub.UseVisualStyleBackColor = false;
+            this.BtnUpdateGitHub.Click += new System.EventHandler(this.BtnUpdateGitHub_Click);
             // 
-            // lblGlobeIcon
+            // LblGlobeIcon
             // 
-            this.lblGlobeIcon.BackColor = System.Drawing.Color.Transparent;
-            this.lblGlobeIcon.Font = new System.Drawing.Font("Segoe UI Emoji", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGlobeIcon.ForeColor = System.Drawing.Color.White;
-            this.lblGlobeIcon.Location = new System.Drawing.Point(20, 5);
-            this.lblGlobeIcon.Name = "lblGlobeIcon";
-            this.lblGlobeIcon.Size = new System.Drawing.Size(42, 42);
-            this.lblGlobeIcon.TabIndex = 6;
-            this.lblGlobeIcon.Text = "🌐";
-            this.lblGlobeIcon.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblGlobeIcon.Click += new System.EventHandler(this.BtnUpdateGitHub_Click);
+            this.LblGlobeIcon.BackColor = System.Drawing.Color.Transparent;
+            this.LblGlobeIcon.Font = new System.Drawing.Font("Segoe UI Emoji", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LblGlobeIcon.ForeColor = System.Drawing.Color.White;
+            this.LblGlobeIcon.Location = new System.Drawing.Point(20, 5);
+            this.LblGlobeIcon.Name = "LblGlobeIcon";
+            this.LblGlobeIcon.Size = new System.Drawing.Size(42, 42);
+            this.LblGlobeIcon.TabIndex = 6;
+            this.LblGlobeIcon.Text = "🌐";
+            this.LblGlobeIcon.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LblGlobeIcon.Click += new System.EventHandler(this.BtnUpdateGitHub_Click);
             // 
-            // lblStatus
+            // LblStatus
             // 
-            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatus.ForeColor = System.Drawing.Color.LightGray;
-            this.lblStatus.Location = new System.Drawing.Point(307, 515);
-            this.lblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(300, 62);
-            this.lblStatus.TabIndex = 5;
-            this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LblStatus.ForeColor = System.Drawing.Color.LightGray;
+            this.LblStatus.Location = new System.Drawing.Point(307, 515);
+            this.LblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblStatus.Name = "LblStatus";
+            this.LblStatus.Size = new System.Drawing.Size(300, 62);
+            this.LblStatus.TabIndex = 5;
+            this.LblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btnSave
+            // BtnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(165)))), ((int)(((byte)(157)))));
-            this.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(60)))));
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(615, 516);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(165, 62);
-            this.btnSave.TabIndex = 3;
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            this.btnSave.Click += new System.EventHandler(this.BtnSave_Click);
+            this.BtnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(165)))), ((int)(((byte)(157)))));
+            this.BtnSave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(60)))));
+            this.BtnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
+            this.BtnSave.ForeColor = System.Drawing.Color.White;
+            this.BtnSave.Location = new System.Drawing.Point(615, 516);
+            this.BtnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BtnSave.Name = "BtnSave";
+            this.BtnSave.Size = new System.Drawing.Size(165, 62);
+            this.BtnSave.TabIndex = 3;
+            this.BtnSave.Text = "Save";
+            this.BtnSave.UseVisualStyleBackColor = false;
+            this.BtnSave.Click += new System.EventHandler(this.BtnSave_Click);
             // 
-            // btnCancel
+            // BtnCancel
             // 
-            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(138)))), ((int)(((byte)(130)))));
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(795, 516);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(150, 62);
-            this.btnCancel.TabIndex = 4;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.btnCancel.Click += new System.EventHandler(this.ExitBtn_Click);
+            this.BtnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(138)))), ((int)(((byte)(130)))));
+            this.BtnCancel.FlatAppearance.BorderSize = 0;
+            this.BtnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
+            this.BtnCancel.ForeColor = System.Drawing.Color.White;
+            this.BtnCancel.Location = new System.Drawing.Point(795, 516);
+            this.BtnCancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BtnCancel.Name = "BtnCancel";
+            this.BtnCancel.Size = new System.Drawing.Size(150, 62);
+            this.BtnCancel.TabIndex = 4;
+            this.BtnCancel.Text = "Cancel";
+            this.BtnCancel.UseVisualStyleBackColor = false;
+            this.BtnCancel.Click += new System.EventHandler(this.ExitBtn_Click);
             // 
-            // gbGeneralSettings
+            // GbGeneralSettings
             // 
-            this.gbGeneralSettings.Controls.Add(this.chkSaveMainSettings);
-            this.gbGeneralSettings.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.gbGeneralSettings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
-            this.gbGeneralSettings.Location = new System.Drawing.Point(30, 403);
-            this.gbGeneralSettings.Name = "gbGeneralSettings";
-            this.gbGeneralSettings.Size = new System.Drawing.Size(915, 94);
-            this.gbGeneralSettings.TabIndex = 6;
-            this.gbGeneralSettings.TabStop = false;
-            this.gbGeneralSettings.Text = "Save General Settings";
+            this.GbGeneralSettings.Controls.Add(this.ChkSaveMainSettings);
+            this.GbGeneralSettings.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold);
+            this.GbGeneralSettings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(40)))), ((int)(((byte)(36)))));
+            this.GbGeneralSettings.Location = new System.Drawing.Point(30, 403);
+            this.GbGeneralSettings.Name = "GbGeneralSettings";
+            this.GbGeneralSettings.Size = new System.Drawing.Size(915, 94);
+            this.GbGeneralSettings.TabIndex = 6;
+            this.GbGeneralSettings.TabStop = false;
+            this.GbGeneralSettings.Text = "Save General Settings";
             // 
-            // chkSaveMainSettings
+            // ChkSaveMainSettings
             // 
-            this.chkSaveMainSettings.AutoSize = true;
-            this.chkSaveMainSettings.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
-            this.chkSaveMainSettings.Location = new System.Drawing.Point(30, 43);
-            this.chkSaveMainSettings.Name = "chkSaveMainSettings";
-            this.chkSaveMainSettings.Size = new System.Drawing.Size(407, 29);
-            this.chkSaveMainSettings.TabIndex = 0;
-            this.chkSaveMainSettings.Text = "Save the main settings (without the queue)";
-            this.chkSaveMainSettings.UseVisualStyleBackColor = true;
+            this.ChkSaveMainSettings.AutoSize = true;
+            this.ChkSaveMainSettings.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F);
+            this.ChkSaveMainSettings.Location = new System.Drawing.Point(30, 43);
+            this.ChkSaveMainSettings.Name = "ChkSaveMainSettings";
+            this.ChkSaveMainSettings.Size = new System.Drawing.Size(407, 29);
+            this.ChkSaveMainSettings.TabIndex = 0;
+            this.ChkSaveMainSettings.Text = "Save the main settings (without the queue)";
+            this.ChkSaveMainSettings.UseVisualStyleBackColor = true;
             // 
             // SettingsForm
             // 
@@ -286,48 +287,49 @@ namespace Kea
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(193)))), ((int)(((byte)(185)))));
             this.ClientSize = new System.Drawing.Size(975, 604);
-            this.Controls.Add(this.gbGeneralSettings);
-            this.Controls.Add(this.lblStatus);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.btnUpdateGitHub);
-            this.Controls.Add(this.gbUserAgent);
-            this.Controls.Add(this.handleBar);
+            this.Controls.Add(this.GbGeneralSettings);
+            this.Controls.Add(this.LblStatus);
+            this.Controls.Add(this.BtnCancel);
+            this.Controls.Add(this.BtnSave);
+            this.Controls.Add(this.BtnUpdateGitHub);
+            this.Controls.Add(this.GbUserAgent);
+            this.Controls.Add(this.HandleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "SettingsForm";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "SettingsForm";
-            this.handleBar.ResumeLayout(false);
-            this.handleBar.PerformLayout();
-            this.gbUserAgent.ResumeLayout(false);
-            this.gbUserAgent.PerformLayout();
-            this.btnUpdateGitHub.ResumeLayout(false);
-            this.gbGeneralSettings.ResumeLayout(false);
-            this.gbGeneralSettings.PerformLayout();
+            this.HandleBar.ResumeLayout(false);
+            this.HandleBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ExitBtn)).EndInit();
+            this.GbUserAgent.ResumeLayout(false);
+            this.GbUserAgent.PerformLayout();
+            this.BtnUpdateGitHub.ResumeLayout(false);
+            this.GbGeneralSettings.ResumeLayout(false);
+            this.GbGeneralSettings.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel handleBar;
-        private System.Windows.Forms.Label titleLabel;
-        private System.Windows.Forms.Button exitBtn;
-        private System.Windows.Forms.GroupBox gbUserAgent;
-        private System.Windows.Forms.RadioButton rbFirefox;
-        private System.Windows.Forms.Label lblFirefox;
-        private System.Windows.Forms.TextBox txtFirefox;
-        private System.Windows.Forms.RadioButton rbChrome;
-        private System.Windows.Forms.Label lblChrome;
-        private System.Windows.Forms.TextBox txtChrome;
-        private System.Windows.Forms.Button btnUpdateGitHub;
-        private System.Windows.Forms.Label lblGlobeIcon;
-        private System.Windows.Forms.Label lblStatus;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.GroupBox gbGeneralSettings;
-        private System.Windows.Forms.CheckBox chkSaveMainSettings;
+        private System.Windows.Forms.Panel HandleBar;
+        private System.Windows.Forms.Label TitleLabel;
+        private System.Windows.Forms.PictureBox ExitBtn;
+        private System.Windows.Forms.GroupBox GbUserAgent;
+        private System.Windows.Forms.RadioButton RbFirefox;
+        private System.Windows.Forms.Label LblFirefox;
+        private System.Windows.Forms.TextBox TxtFirefox;
+        private System.Windows.Forms.RadioButton RbChrome;
+        private System.Windows.Forms.Label LblChrome;
+        private System.Windows.Forms.TextBox TxtChrome;
+        private System.Windows.Forms.Button BtnUpdateGitHub;
+        private System.Windows.Forms.Label LblGlobeIcon;
+        private System.Windows.Forms.Label LblStatus;
+        private System.Windows.Forms.Button BtnSave;
+        private System.Windows.Forms.Button BtnCancel;
+        private System.Windows.Forms.GroupBox GbGeneralSettings;
+        private System.Windows.Forms.CheckBox ChkSaveMainSettings;
     }
 }

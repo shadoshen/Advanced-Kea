@@ -19,7 +19,7 @@ namespace Kea
         public const int HtCaption = 0x2;
 
         // Allows the Main form to know if the checkbox is checked.
-        public bool SaveMainSettingsEnabled => chkSaveMainSettings.Checked;
+        public bool SaveMainSettingsEnabled => ChkSaveMainSettings.Checked;
 
         public SettingsForm()
         {
@@ -29,11 +29,11 @@ namespace Kea
 
         private void LoadCurrentSettings()
         {
-            txtFirefox.Text = Globals.FirefoxUserAgent;
-            txtChrome.Text = Globals.ChromeUserAgent;
-            rbFirefox.Checked = Globals.UseFirefox;
-            rbChrome.Checked = !Globals.UseFirefox;
-            chkSaveMainSettings.Checked = Globals.SaveMainSettings;
+            TxtFirefox.Text = Globals.FirefoxUserAgent;
+            TxtChrome.Text = Globals.ChromeUserAgent;
+            RbFirefox.Checked = Globals.UseFirefox;
+            RbChrome.Checked = !Globals.UseFirefox;
+            ChkSaveMainSettings.Checked = Globals.SaveMainSettings;
         }
 
         private void HandleBar_MouseDown(object sender, MouseEventArgs e)
@@ -53,15 +53,15 @@ namespace Kea
 
         private async void BtnSave_Click(object sender, EventArgs e)
         {
-            Globals.FirefoxUserAgent = txtFirefox.Text.Trim();
-            Globals.ChromeUserAgent = txtChrome.Text.Trim();
-            Globals.UseFirefox = rbFirefox.Checked;
-            Globals.SaveMainSettings = chkSaveMainSettings.Checked;
+            Globals.FirefoxUserAgent = TxtFirefox.Text.Trim();
+            Globals.ChromeUserAgent = TxtChrome.Text.Trim();
+            Globals.UseFirefox = RbFirefox.Checked;
+            Globals.SaveMainSettings = ChkSaveMainSettings.Checked;
 
             Globals.SaveSettings();
 
-            lblStatus.ForeColor = Color.FromArgb(33, 89, 64);
-            lblStatus.Text = "Settings saved !";
+            LblStatus.ForeColor = Color.FromArgb(33, 89, 64);
+            LblStatus.Text = "Settings saved !";
 
             await Task.Delay(1500);
             this.DialogResult = DialogResult.OK;
@@ -70,40 +70,40 @@ namespace Kea
 
         private async void BtnUpdateGitHub_Click(object sender, EventArgs e)
         {
-            btnUpdateGitHub.Enabled = false;
-            lblGlobeIcon.Enabled = false;
-            btnUpdateGitHub.Text = "Search...";
+            BtnUpdateGitHub.Enabled = false;
+            LblGlobeIcon.Enabled = false;
+            BtnUpdateGitHub.Text = "Search...";
 
-            lblStatus.ForeColor = Color.FromArgb(33, 89, 64);
-            lblStatus.Text = "Connect to GitHub...";
+            LblStatus.ForeColor = Color.FromArgb(33, 89, 64);
+            LblStatus.Text = "Connect to GitHub...";
 
             bool updated = await Globals.UpdateFromGitHubAsync();
 
             if (updated)
             {
                 LoadCurrentSettings();
-                lblStatus.ForeColor = Color.FromArgb(33, 89, 64);
-                lblStatus.Text = "User-Agents updated!";
+                LblStatus.ForeColor = Color.FromArgb(33, 89, 64);
+                LblStatus.Text = "User-Agents updated!";
             }
             else
             {
-                lblStatus.ForeColor = Color.FromArgb(255, 100, 100);
-                lblStatus.Text = "Update failed.";
+                LblStatus.ForeColor = Color.FromArgb(255, 100, 100);
+                LblStatus.Text = "Update failed.";
             }
 
-            btnUpdateGitHub.Text = "GitHub Update!";
-            btnUpdateGitHub.Enabled = true;
-            lblGlobeIcon.Enabled = true;
+            BtnUpdateGitHub.Text = "GitHub Update!";
+            BtnUpdateGitHub.Enabled = true;
+            LblGlobeIcon.Enabled = true;
         }
 
-        private void exitBtn_MouseEnter(object sender, EventArgs e)
+        private void ExitBtn_MouseEnter(object sender, EventArgs e)
         {
-            exitBtn.BackColor = Color.FromArgb(255, 20, 70, 34);
+            ExitBtn.BackColor = Color.FromArgb(255, 20, 70, 34);
         }
 
-        private void exitBtn_MouseLeave(object sender, EventArgs e)
+        private void ExitBtn_MouseLeave(object sender, EventArgs e)
         {
-            exitBtn.BackColor = Color.FromArgb(255, 0, 30, 14);
+            ExitBtn.BackColor = Color.FromArgb(255, 0, 30, 14);
         }
     }
 }

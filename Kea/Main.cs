@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 using System.Windows.Forms;
@@ -22,6 +23,9 @@ namespace Kea
 
         public List<ToonListEntry> ToonList;
         public string SaveAs;
+
+        private CancellationTokenSource _cts;
+        private bool _isPaused = false;
 
         private static readonly HttpClient HttpClient;
 
@@ -40,6 +44,7 @@ namespace Kea
 
             HttpClient = new HttpClient(handler);
             HttpClient.DefaultRequestHeaders.Add("User-Agent", Globals.SpoofedUserAgent);
+            HttpClient.Timeout = TimeSpan.FromSeconds(15);
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -62,6 +67,8 @@ namespace Kea
         {
             Globals.LoadSettings(); // Loads saved settings at startup
             InitializeComponent();
+            this.SelectFolderBtn.Text = "\uF12B"; // Folder icon (Segoe MDL2 Assets U+F12B) "\uF12B"
+            this.SettingsBtn.Text = "\uE115"; // Settings icon (Segoe MDL2 Assets U+E115) "\uE115"
             QueueGrid.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             SaveAsOption.DropDownStyle = ComboBoxStyle.DropDownList;
 
@@ -185,9 +192,19 @@ namespace Kea
 
         private async void StartBtn_Click(object sender, EventArgs e)
         {
+            // Case 1: Resuming after a pause
+            if (_isPaused && _cts != null)
+            {
+                _isPaused = false;
+                ProcessInfo.Text = "Resuming...";
+                SetButtonsState(isRunning: true, isPaused: false);
+                return;
+            }
+
+            // Case 2: New start
             DisableAllControls(this);
 
-            Label7.Text = "AdvancedKea (Scraping in progress...)";
+            Label7.Text = "Advanced-Kea v1.3.5.5 (Scraping in progress...)";
             EnableControls(Label7);
             Label7.ForeColor = Color.LightGray;
 
@@ -198,6 +215,7 @@ namespace Kea
                 MessageBox.Show("Skipping downloaded chapters cannot be used while saving as \"multiple images\"");
                 ResetTitleUI();
                 EnableAllControls(this);
+                SetButtonsState(isRunning: false, isPaused: false);
                 return;
             }
 
@@ -211,6 +229,7 @@ namespace Kea
                     MessageBox.Show("The start chapter must be a number greater than zero!");
                     ResetTitleUI();
                     EnableAllControls(this);
+                    SetButtonsState(isRunning: false, isPaused: false);
                     return;
                 }
 
@@ -223,6 +242,7 @@ namespace Kea
                         MessageBox.Show("The end chapter must be a number greater than zero or 'end'!");
                         ResetTitleUI();
                         EnableAllControls(this);
+                        SetButtonsState(isRunning: false, isPaused: false);
                         return;
                     }
                 }
@@ -232,6 +252,7 @@ namespace Kea
                     MessageBox.Show("The start chapter must be smaller than the end chapter!");
                     ResetTitleUI();
                     EnableAllControls(this);
+                    SetButtonsState(isRunning: false, isPaused: false);
                     return;
                 }
 
@@ -243,23 +264,45 @@ namespace Kea
             }
 
             EnableControls(HandleBar);
-            EnableControls(exitBtn);
-            EnableControls(minimizeBtn);
+            EnableControls(ExitBtn);
+            EnableControls(MinimizeBtn);
+            EnableControls(StartBtn);
+            EnableControls(PauseBtn);
+            EnableControls(CancelBtn);
 
-            await DownloadQueueAsync();
+            _cts = new CancellationTokenSource();
+            _isPaused = false;
+            SetButtonsState(isRunning: true, isPaused: false);
 
-            ResetTitleUI();
-            EnableAllControls(this);
-            if (SaveAs != "multiple images") ChapterFoldersCB.Enabled = false;
+            try
+            {
+                await DownloadQueueAsync(_cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                ProcessInfo.Text = "Cancelled!";
+                ProgressBar.Value = ProgressBar.Minimum;
+            }
+            finally
+            {
+                _cts?.Dispose();
+                _cts = null;
+                _isPaused = false;
+
+                ResetTitleUI();
+                EnableAllControls(this);
+                SetButtonsState(isRunning: false, isPaused: false);
+                if (SaveAs != "multiple images") ChapterFoldersCB.Enabled = false;
+            }
         }
 
         private void ResetTitleUI()
         {
-            Label7.Text = "AdvancedKea";
+            Label7.Text = "Advanced-Kea v1.3.5.5";
             Label7.ForeColor = Color.White;
         }
 
-        private async Task DownloadQueueAsync()
+        private async Task DownloadQueueAsync(CancellationToken token)
         {
             if (!SavepathTB.Text.Contains('\\'))
             {
@@ -272,22 +315,24 @@ namespace Kea
 
             foreach (DataGridViewRow r in QueueGrid.Rows)
             {
+                await WaitIfPausedAsync(token); // <-- HERE: pause/cancel between each chapter retrieval
                 if (!r.IsNewRow)
                 {
-                    await GetChapterAsync(r);
+                    await GetChapterAsync(r, token); // <-- We pass the token
                 }
             }
 
             for (int t = 0; t < ToonList.Count; t++)
             {
-                await DownloadComicAsync(ToonList[t]);
+                await WaitIfPausedAsync(token); // <-- HERE: pause/cancel between each comic
+                await DownloadComicAsync(ToonList[t], token); // <-- We pass the token
             }
 
             ProcessInfo.Text = "done!";
             ProgressBar.Value = ProgressBar.Minimum;
         }
 
-        private async Task GetChapterAsync(DataGridViewRow r)
+        private async Task GetChapterAsync(DataGridViewRow r, CancellationToken token)
         {
             string line = r.Cells["titleUrl"].Value?.ToString();
             if (Helpers.IsStringEmptyNullOrWhiteSpace(line)) return;
@@ -313,10 +358,12 @@ namespace Kea
 
             while (true)
             {
+                await WaitIfPausedAsync(token);
+
                 i++;
                 ProcessInfo.Text = $"[ ({currentToonEntry.ToonInfo.TitleNo}) {currentToonEntry.ToonInfo.ToonTitleName} ] scoping tab {i}";
 
-                string html = await HttpClient.GetStringAsync(nextPageUrl);
+                string html = await GetStringWithRetryAsync(nextPageUrl, token);
                 var htmlDoc = new HtmlAgilityPack.HtmlDocument();
                 htmlDoc.LoadHtml(html);
 
@@ -368,7 +415,7 @@ namespace Kea
             ToonList.Add(currentToonEntry);
         }
 
-        private async Task DownloadComicAsync(ToonListEntry currentToon)
+        private async Task DownloadComicAsync(ToonListEntry currentToon, CancellationToken token)
         {
             string baseSavePath = SavepathTB.Text.TrimEnd('\\') + @"\";
             string comicSavePath = baseSavePath + ToonHelpers.GetToonSavePath(currentToon.ToonInfo);
@@ -389,6 +436,8 @@ namespace Kea
 
             for (int i = startNr; i < endNr; i++)
             {
+                await WaitIfPausedAsync(token);
+
                 int episodeNo = currentToon.EpisodeList[i].EpisodeNo;
 
                 ProcessInfo.Text = $"[ ({currentToon.ToonInfo.TitleNo}) {currentToon.ToonInfo.ToonTitleName} ] grabbing the html of chapter {episodeNo}";
@@ -422,7 +471,7 @@ namespace Kea
                 var downloadedImages = new List<DownloadedToonChapterFileInfo>();
                 int imageNo = 0;
 
-                string html = await HttpClient.GetStringAsync(currentToon.EpisodeList[i].Url);
+                string html = await GetStringWithRetryAsync(currentToon.EpisodeList[i].Url, token);
                 var doc = new HtmlAgilityPack.HtmlDocument();
                 doc.LoadHtml(html);
 
@@ -442,7 +491,7 @@ namespace Kea
                 }
                 else
                 {
-                    string jsonResponse = await HttpClient.GetStringAsync($"{Globals.naverWebtoonAPIBaseUrl}/ctrans/translatedEpisodeLanguageInfo_jsonp.json?titleNo={currentToon.ToonInfo.TitleNo}&episodeNo={episodeNo}");
+                    string jsonResponse = await GetStringWithRetryAsync($"{Globals.naverWebtoonAPIBaseUrl}/ctrans/translatedEpisodeLanguageInfo_jsonp.json?titleNo={currentToon.ToonInfo.TitleNo}&episodeNo={episodeNo}", token);
                     JObject o = JObject.Parse(jsonResponse);
 
                     string selectCondition = "@.languageCode == '" + currentToon.ToonInfo.ToonTranslationLanguageCode + "'";
@@ -460,7 +509,7 @@ namespace Kea
                         string teamVersion = selectedTranslation["teamVersion"].ToString();
                         string languageName = selectedTranslation["languageName"].ToString();
 
-                        string imageListJsonResponse = await HttpClient.GetStringAsync($"{Globals.naverWebtoonAPIBaseUrl}/ctrans/translatedEpisodeDetail_jsonp.json?titleNo={currentToon.ToonInfo.TitleNo}&episodeNo={episodeNo}&languageCode={currentToon.ToonInfo.ToonTranslationLanguageCode}&teamVersion={teamVersion}");
+                        string imageListJsonResponse = await GetStringWithRetryAsync($"{Globals.naverWebtoonAPIBaseUrl}/ctrans/translatedEpisodeDetail_jsonp.json?titleNo={currentToon.ToonInfo.TitleNo}&episodeNo={episodeNo}&languageCode={currentToon.ToonInfo.ToonTranslationLanguageCode}&teamVersion={teamVersion}", token);
                         JObject imageListO = JObject.Parse(imageListJsonResponse);
                         var imageInfo = imageListO.SelectTokens("$.result.imageInfo[*]").OrderBy(r => r["sortOrder"]);
 
@@ -496,6 +545,8 @@ namespace Kea
 
                     foreach (string imgUrlRaw in imgUrlArray)
                     {
+                        await WaitIfPausedAsync(token);
+
                         string imgUrl = imgUrlRaw;
                         ProcessInfo.Text = $"[ ({currentToon.ToonInfo.TitleNo}) {currentToon.ToonInfo.ToonTitleName} ] downloading image {imageNo} of chapter {episodeNo}!";
 
@@ -513,19 +564,11 @@ namespace Kea
 
                         try
                         {
-                            using (var request = new HttpRequestMessage(HttpMethod.Get, imgUrl))
-                            {
-                                request.Headers.Referrer = new Uri(currentToon.EpisodeList[i].Url);
-                                using (var response = await HttpClient.SendAsync(request))
-                                {
-                                    response.EnsureSuccessStatusCode();
-                                    using (var stream = await response.Content.ReadAsStreamAsync())
-                                    using (var fileStream = new FileStream(imgSavePath, FileMode.Create, FileAccess.Write, FileShare.None))
-                                    {
-                                        await stream.CopyToAsync(fileStream);
-                                    }
-                                }
-                            }
+                            await DownloadImageWithRetryAsync(imgUrl, currentToon.EpisodeList[i].Url, imgSavePath, token);
+                        }
+                        catch (OperationCanceledException)
+                        {
+                            throw;
                         }
                         catch
                         {
@@ -576,14 +619,196 @@ namespace Kea
             return "";
         }
 
+        private void SetButtonsState(bool isRunning, bool isPaused)
+        {
+            if (isRunning && !isPaused)
+            {
+                // Downloading: Start disabled (very dark anthracite), Pause and Cancel enabled (white)
+                StartBtn.Enabled = false;
+                StartBtn.Text = "Start";
+
+                PauseBtn.Enabled = true;
+
+                CancelBtn.Enabled = true;
+            }
+            else if (isRunning && isPaused)
+            {
+                // Paused: Start (Resume) and Cancel enabled (white), Pause disabled (very dark anthracite)
+                StartBtn.Enabled = true;
+                StartBtn.Text = "Resume"; // Or leave it "Start"
+
+                PauseBtn.Enabled = false;
+
+                CancelBtn.Enabled = true;
+            }
+            else
+            {
+                // At a standstill: Start enabled (white), Pause and Cancel disabled (very dark anthracite)
+                StartBtn.Enabled = true;
+                StartBtn.Text = "Start";
+
+                PauseBtn.Enabled = false;
+
+                CancelBtn.Enabled = false;
+            }
+        }
+
+        private async Task WaitIfPausedAsync(CancellationToken token)
+        {
+            while (_isPaused)
+            {
+                token.ThrowIfCancellationRequested();
+                await Task.Delay(300, token);
+            }
+            token.ThrowIfCancellationRequested();
+        }
+
+        private void PauseBtn_Click(object sender, EventArgs e)
+        {
+            if (_cts == null) return;
+
+            _isPaused = true;
+            ProcessInfo.Text = "Paused by user. Click Start to resume or Cancel to stop.";
+            SetButtonsState(isRunning: true, isPaused: true);
+        }
+
+        private void CancelBtn_Click(object sender, EventArgs e)
+        {
+            if (_cts == null) return;
+
+            _isPaused = false;
+            ProcessInfo.Text = "Cancelling...";
+            CancelBtn.Enabled = false;
+            PauseBtn.Enabled = false;
+            StartBtn.Enabled = false;
+            _cts.Cancel();
+        }
+
+        #region Network Retry Helpers
+        private async Task<string> GetStringWithRetryAsync(string url, CancellationToken token)
+        {
+            int maxRetries = 5;
+            int retryCount = 0;
+            string previousStatus = ProcessInfo.Text;
+
+            while (true)
+            {
+                token.ThrowIfCancellationRequested();
+
+                try
+                {
+                    using (var response = await HttpClient.GetAsync(url, token))
+                    {
+                        response.EnsureSuccessStatusCode();
+                        return await response.Content.ReadAsStringAsync();
+                    }
+                }
+                catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is TaskCanceledException || ex is WebException)
+                {
+                    // If the user clicked Cancel, we stop immediately
+                    if (token.IsCancellationRequested)
+                        throw new OperationCanceledException(token);
+
+                    if (!await Helpers.IsInternetAvailableAsync())
+                    {
+                        ProcessInfo.Text = "Connexion perdue. En pause (en attente du réseau)...";
+                        while (!await Helpers.IsInternetAvailableAsync())
+                        {
+                            await Task.Delay(3000, token);
+                        }
+
+                        ProcessInfo.Text = previousStatus;
+                        await Task.Delay(1000, token); // Allow 1s for the VPN to stabilize the route
+                        retryCount = 0;
+                        continue;
+                    }
+
+                    retryCount++;
+                    if (retryCount >= maxRetries)
+                        throw;
+
+                    await Task.Delay(2000, token);
+                }
+            }
+        }
+
+        private async Task DownloadImageWithRetryAsync(string imgUrl, string referrerUrl, string imgSavePath, CancellationToken token)
+        {
+            int maxRetries = 5;
+            int retryCount = 0;
+            string previousStatus = ProcessInfo.Text;
+
+            while (true)
+            {
+                token.ThrowIfCancellationRequested();
+
+                try
+                {
+                    using (var request = new HttpRequestMessage(HttpMethod.Get, imgUrl))
+                    {
+                        request.Headers.Referrer = new Uri(referrerUrl);
+                        using (var response = await HttpClient.SendAsync(request, token))
+                        {
+                            // If the image truly cannot be found (404) or is refused (403), there is no point in waiting for the Internet.
+                            if (response.StatusCode == HttpStatusCode.NotFound || response.StatusCode == HttpStatusCode.Forbidden)
+                            {
+                                response.EnsureSuccessStatusCode();
+                            }
+
+                            response.EnsureSuccessStatusCode();
+                            using (var stream = await response.Content.ReadAsStreamAsync())
+                            using (var fileStream = new FileStream(imgSavePath, FileMode.Create, FileAccess.Write, FileShare.None))
+                            {
+                                await stream.CopyToAsync(fileStream, 81920, token);
+                            }
+                        }
+                    }
+                    return; // Download successful
+                }
+                catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is TaskCanceledException || ex is WebException)
+                {
+                    // If a partial or corrupted file was created before the interruption, it is deleted.
+                    if (File.Exists(imgSavePath))
+                    {
+                        try { File.Delete(imgSavePath); } catch { }
+                    }
+
+                    // If the user clicked Cancel, we stop immediately
+                    if (token.IsCancellationRequested)
+                        throw new OperationCanceledException(token);
+
+                    if (!await Helpers.IsInternetAvailableAsync())
+                    {
+                        ProcessInfo.Text = "Connection lost. Paused (waiting for network)...";
+                        while (!await Helpers.IsInternetAvailableAsync())
+                        {
+                            await Task.Delay(3000, token);
+                        }
+
+                        ProcessInfo.Text = previousStatus;
+                        await Task.Delay(1000, token);
+                        retryCount = 0;
+                        continue;
+                    }
+
+                    retryCount++;
+                    if (retryCount >= maxRetries)
+                        throw;
+
+                    await Task.Delay(2000, token);
+                }
+            }
+        }
+        #endregion
+
         #region visuals
         private void ExitBtn_Click(object sender, EventArgs e) { Application.Exit(); }
-        private void ExitBtn_MouseEnter(object sender, EventArgs e) { exitBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
-        private void ExitBtn_MouseLeave(object sender, EventArgs e) { exitBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
+        private void ExitBtn_MouseEnter(object sender, EventArgs e) { ExitBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
+        private void ExitBtn_MouseLeave(object sender, EventArgs e) { ExitBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
 
         private void MinimizeBtn_Click(object sender, EventArgs e) { WindowState = FormWindowState.Minimized; }
-        private void MinimizeBtn_MouseEnter(object sender, EventArgs e) { minimizeBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
-        private void MinimizeBtn_MouseLeave(object sender, EventArgs e) { minimizeBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
+        private void MinimizeBtn_MouseEnter(object sender, EventArgs e) { MinimizeBtn.BackColor = Color.FromArgb(255, 20, 70, 34); }
+        private void MinimizeBtn_MouseLeave(object sender, EventArgs e) { MinimizeBtn.BackColor = Color.FromArgb(255, 0, 30, 14); }
 
         private void SelectFolderBtn_Click(object sender, EventArgs e)
         {
@@ -626,7 +851,7 @@ namespace Kea
 
         private void HelpBtn_Click(object sender, EventArgs e)
         {
-            Process.Start("https://github.com/RustingRobot/Kea#how-to-use");
+            Process.Start("https://github.com/shadoshen/Advanced-Kea#how-to-use");
         }
 
         private void SaveAsOption_SelectedIndexChanged(object sender, EventArgs e)
@@ -655,7 +880,7 @@ namespace Kea
         }
         #endregion
 
-        private void CollerToolStripMenuItem_Click(object sender, EventArgs e)
+        private void PasteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (Clipboard.ContainsText())
             {

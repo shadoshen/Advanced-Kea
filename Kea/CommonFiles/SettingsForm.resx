@@ -117,4 +117,16 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="ExitBtn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAADMAAAAuCAYAAACF6SFvAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAC4iAAAuIgGq4t2SAAAAB3RJ
+        TUUH6gkGDQQbtaEwUgAAAPlJREFUaEPt1jFKA0EYhuGFIAEbbbyJB8oF1GAfvYBJIKdIK7i2phRynNTh
+        ldVZ2HxMktFmZvB7qmX/Gdi3+rdpzMzMzMxKBVwCz8CFzk4BroAnYKSzLIAx8MGP19SgEPIZ7q11ng3w
+        Ej4qKUhCOlM9k1VqUCTkQc8U4VxQNSG9Y0GRkHu9W6RI0E2VIT0J2g2e7/RsFYDVIKLzqGeqAFwDW4l5
+        6/aSni1aJGQzeG6rCYqEfC9EYFlVUCTkYI9I0HuxQedCesCi6KBIyMk9AsyLDAp/zcOQpD0iQa3OswFm
+        vwnphcW6ByY6ywq41Xcp/nrPzMzMzMz+vS+LJR3VqEGpGgAAAABJRU5ErkJggg==
+</value>
+  </data>
 </root>

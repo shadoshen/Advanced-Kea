@@ -8,8 +8,6 @@ using iText.IO.Image;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas;
-using iText.Layout;
-using iText.Layout.Element;
 
 namespace Kea.CommonFiles
 {
@@ -33,7 +31,7 @@ namespace Kea.CommonFiles
                         {
                             if (!File.Exists(files[j].FilePath))
                             {
-                                Console.WriteLine($"Image introuvable : {files[j].FilePath}");
+                                Console.WriteLine($"Image not found : {files[j].FilePath}");
                                 continue;
                             }
 
@@ -53,7 +51,9 @@ namespace Kea.CommonFiles
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error creating the PDF : {ex}");
+                    System.Windows.Forms.MessageBox.Show(ex.ToString(), "Erreur PDF Release");
+                    // Or if it's a console app / service :
+                    System.IO.File.WriteAllText("erreur_pdf.txt", ex.ToString());
                 }
             }
             else if (saveAs == "one image (may be lower in quality)")
