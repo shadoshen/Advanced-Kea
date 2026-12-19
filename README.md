@@ -11,8 +11,10 @@ Installation of the Microsoft .NET Framework 4.8 is required for run and compile
 
 To edit Kea, download everything and open ***Kea.sln*** in Visual Studio.
 
-<img align="left" src="https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/Advaced-Kea_v1.3.5.5.png" alt="main window" width="816"/>
-*(main window Advanced-Kea v1.3.5.5)*
+<img src="https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/Advaced-Kea_v1.3.5.5.png" alt="main window" width="500"/>
+
+*Main window Advanced-Kea v1.3.5.5*
+
 
 ## How To: Use
 ![enterIntoQueue](https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/exemple-1.gif)
