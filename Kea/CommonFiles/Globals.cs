@@ -100,7 +100,7 @@ namespace Kea.CommonFiles
                     ).ToList();
 
                     // 2. Find the latest version of Chrome (excluding Edge, Opera, and mobile versions)
-                    string newChrome = windowsUserAgents.LastOrDefault(ua =>
+                    string newChrome = windowsUserAgents.FirstOrDefault(ua =>
                         ua.Contains("Chrome/") &&
                         !ua.Contains("Edg/") &&
                         !ua.Contains("OPR/") &&

@@ -472,7 +472,7 @@
             this.Label7.Name = "Label7";
             this.Label7.Size = new System.Drawing.Size(239, 25);
             this.Label7.TabIndex = 27;
-            this.Label7.Text = "Advanced-Kea v1.3.5.5";
+            this.Label7.Text = "Advanced-Kea v1.3.5.6";
             // 
             // PictureBox1
             // 

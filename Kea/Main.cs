@@ -204,7 +204,7 @@ namespace Kea
             // Case 2: New start
             DisableAllControls(this);
 
-            Label7.Text = "Advanced-Kea v1.3.5.5 (Scraping in progress...)";
+            Label7.Text = "Advanced-Kea v1.3.5.6 (Scraping in progress...)";
             EnableControls(Label7);
             Label7.ForeColor = Color.LightGray;
 
@@ -298,7 +298,7 @@ namespace Kea
 
         private void ResetTitleUI()
         {
-            Label7.Text = "Advanced-Kea v1.3.5.5";
+            Label7.Text = "Advanced-Kea v1.3.5.6";
             Label7.ForeColor = Color.White;
         }
 
@@ -731,7 +731,7 @@ namespace Kea
 
                     if (!await Helpers.IsInternetAvailableAsync())
                     {
-                        ProcessInfo.Text = "Connexion perdue. En pause (en attente du réseau)...";
+                        ProcessInfo.Text = "Connection lost. Paused (waiting for network)...";
                         while (!await Helpers.IsInternetAvailableAsync())
                         {
                             await Task.Delay(3000, token);

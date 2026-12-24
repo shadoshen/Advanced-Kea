@@ -2,7 +2,7 @@
 ###### *with GUI and everything!*  
 Kea is an appication for downloading comics from https://www.webtoons.com for personal, offline use.
 ## How To: Download
-Download [Advanced-Kea v.1.3.5.5](https://github.com/shadoshen/Advanced-Kea/releases/download/v1.3.5.5/Binaries_Advanced-Kea-v1.3.5.5.zip)
+Download [Advanced-Kea v.1.3.5.6](https://github.com/shadoshen/Advanced-Kea/releases/download/v1.3.5.6/Binaries_Advanced-Kea-v1.3.5.6.zip)
 or look at all releases [here](https://github.com/shadoshen/Advanced-Kea/releases).  
 After the .zip folder downloaded unzip it and run AdvancedKea.exe.  
 *(all files in the Kea folder need to stay in the same directory)*
@@ -11,10 +11,13 @@ Installation of the Microsoft .NET Framework 4.8 is required for run and compile
 
 To edit Kea, download everything and open ***Kea.sln*** in Visual Studio.
 
-<img src="https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/Advaced-Kea_v1.3.5.5.png" alt="main window" width="500"/>
+*Main window Advanced-Kea v1.3.5.5 :*
 
-*Main window Advanced-Kea v1.3.5.5*
+<img src="https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/Advaced-Kea_v1.3.5.5.png" alt="main window" width="550"/>
 
+*Settings window :*
+
+<img src="https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/Advanced-Kea_Settings.png" alt="main window" width="650"/>
 
 ## How To: Use
 ![enterIntoQueue](https://raw.githubusercontent.com/shadoshen/Advanced-Kea/refs/heads/master/exemple-1.gif)
